@@ -1,5 +1,7 @@
 import Navbar from './components/navbar'
 import WhatsAppButton from './components/whatsappButton'
+import About from './pages/about'
+import Brands from './pages/brands'
 import Gallery from './pages/gallery'
 import Hero from './pages/hero'
 import Services from './pages/services'
@@ -12,6 +14,8 @@ function App() {
         <Hero />
         <Services />
         <Gallery />
+        <About />
+        <Brands />
       </main>
       <WhatsAppButton />
     </div>
