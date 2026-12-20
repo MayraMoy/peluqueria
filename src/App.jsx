@@ -1,6 +1,7 @@
 import Navbar from './components/navbar'
 import WhatsAppButton from './components/whatsappButton'
 import Hero from './pages/hero'
+import Services from './pages/services'
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <Services />
       </main>
       <WhatsAppButton />
     </div>
