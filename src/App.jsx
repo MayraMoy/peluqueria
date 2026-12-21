@@ -5,6 +5,7 @@ import Brands from './pages/brands'
 import Gallery from './pages/gallery'
 import Hero from './pages/hero'
 import Services from './pages/services'
+import Testimonials from './pages/testimonials'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Gallery />
         <About />
         <Brands />
+        <Testimonials />
       </main>
       <WhatsAppButton />
     </div>
