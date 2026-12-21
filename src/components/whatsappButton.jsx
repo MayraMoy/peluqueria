@@ -1,14 +1,36 @@
+import { useEffect, useState } from 'react'
+
 const WHATSAPP_NUMBER = '1010101010'
 const WHATSAPP_MESSAGE = encodeURIComponent(
   'Hola Victoria, quería hacer una consulta sobre un turno.'
 )
 
 export function WhatsAppButton() {
+  const [showMobilePrompt, setShowMobilePrompt] = useState(false)
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MESSAGE}`
+
+  useEffect(() => {
+    const showTimer = window.setTimeout(() => {
+      setShowMobilePrompt(true)
+    }, 3000)
+
+    const hideTimer = window.setTimeout(() => {
+      setShowMobilePrompt(false)
+    }, 8000)
+
+    return () => {
+      window.clearTimeout(showTimer)
+      window.clearTimeout(hideTimer)
+    }
+  }, [])
 
   return (
     <div className="group fixed bottom-6 right-6 z-40 flex items-center gap-3 sm:bottom-8 sm:right-8 lg:bottom-10 lg:right-10">
-      <span className="pointer-events-none hidden rounded-sm border border-sand/60 bg-white px-3.5 py-2 text-sm font-medium text-espresso opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100 sm:block">
+      <span
+        className={`pointer-events-none whitespace-nowrap rounded-sm border border-sand/60 bg-white px-3.5 py-2 text-sm font-medium text-espresso shadow-md transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 ${
+          showMobilePrompt ? 'opacity-100' : 'opacity-0'
+        }`}
+      >
         ¿Tenés alguna consulta?
       </span>
 
@@ -17,7 +39,7 @@ export function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-espresso/20 transition-all duration-300 hover:scale-105 hover:bg-[#1ebe5d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-espresso/20 transition-all duration-300 hover:scale-105 hover:bg-[#1ebe5d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
       >
         <svg
           viewBox="0 0 24 24"
